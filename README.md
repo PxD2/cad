@@ -12,7 +12,8 @@ Thingiverse twins, Generic Revo → STL). Kernel is millimeters. Display mm / cm
 Bed is a Creality K2 Plus 350³.
 
 **Ask** runs on [Lemonade](https://lemonade-server.ai/), AMD's open-source local AI server (OpenAI-compatible;
-ROCm, Vulkan or Ryzen AI NPU). Start `lemonade-server serve` on the same computer, load any chat model, and Ask
+ROCm, Vulkan or Ryzen AI NPU). Start it on the same computer with
+`LEMONADE_ALLOWED_ORIGINS=https://pxd2.github.io lemonade-server serve` (lets the web page reach it), load any chat model, and Ask
 writes the part card locally — on the public GitHub Pages URL too, nothing leaves the machine. Without Lemonade,
 Ask falls back to the local parser. **Grok** (paid, needs a server) runs only when its button is pressed.
 Stamp, stack, lasers, belts, scan, and export all run in the browser.
