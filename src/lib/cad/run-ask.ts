@@ -1,4 +1,5 @@
 import { askPart } from "@/lib/ai/ask-part";
+import { askPartLemonade } from "@/lib/ai/lemonade";
 import { parseCommand } from "./commands";
 import { libMatch } from "./library";
 import { askHasIntent, parseAsk } from "./intent";
@@ -43,6 +44,43 @@ export async function runGrokAsk(prompt: string) {
   }
 }
 
+/** Ask for a part on the shop's own machine: Lemonade (AMD, local) writes the part card; the local parser is the fallback. */
+export async function runLemonadeAsk(prompt: string) {
+  const { setAsking, setPart, applySentence, pushLog, cam, unit } = useCad.getState();
+  const q = prompt.trim();
+  if (!q) return;
+  setAsking(true);
+  pushLog(`Lemonade ← ${q}`);
+  try {
+    const res = await askPartLemonade(`${q}\n\n${unitHint(unit)}`);
+    if (res.ok) {
+      setPart(
+        {
+          name: res.name,
+          width: res.width,
+          height: res.height,
+          thick: res.thick,
+          holes: res.holes,
+          tiles: null,
+          ask: q,
+          notes: [`Lemonade part card · ${res.model}`],
+        },
+        res.scad,
+      );
+      pushLog(
+        `Lemonade (${res.model}) → ${res.name} ${fmtDims(res.width, res.height, res.thick, unit)}, ${res.holes.length} hole(s).`,
+      );
+      cam("reset");
+    } else {
+      pushLog(`${res.error} Using the local parser.`);
+      applySentence(q);
+    }
+  } finally {
+    setAsking(false);
+  }
+}
+
+/** Local first (shop commands, parser), then Lemonade. Grok runs only when its button is pressed. */
 export function runLocalOrGrok(prompt: string, preferGrok: boolean) {
   const q = prompt.trim();
   if (!q) return;
@@ -53,7 +91,7 @@ export function runLocalOrGrok(prompt: string, preferGrok: boolean) {
     useCad.getState().applySentence(q);
     return;
   }
-  return runGrokAsk(q);
+  return runLemonadeAsk(q);
 }
 
 function applyShopLocal(q: string) {

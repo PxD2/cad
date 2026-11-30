@@ -170,7 +170,7 @@ export const useCad = create<CadState>()(
     (set, get) => ({
       scad: DEFAULT_SCAD,
       part: defaultPart(),
-      log: [{ t: Date.now(), text: "PXD2 ready. Stamp a part, belt two pulleys, or ask Grok." }],
+      log: [{ t: Date.now(), text: "PXD2 ready. Stamp a part, belt two pulleys, or ask for a part (Lemonade, local)." }],
       tab: "model",
       unit: "mm",
       revisions: [],

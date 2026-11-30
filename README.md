@@ -11,12 +11,15 @@ The GitHub Pages host is the full program (Three.js tray, laser level, belt wrap
 Thingiverse twins, Generic Revo → STL). Kernel is millimeters. Display mm / cm / inches.
 Bed is a Creality K2 Plus 350³.
 
-Grok/shop AI calls need a server; on the public URL use **Local**. Stamp, stack,
-lasers, belts, scan, and export all run in the browser.
+**Ask** runs on [Lemonade](https://lemonade-server.ai/), AMD's open-source local AI server (OpenAI-compatible;
+ROCm, Vulkan or Ryzen AI NPU). Start `lemonade-server serve` on the same computer, load any chat model, and Ask
+writes the part card locally — on the public GitHub Pages URL too, nothing leaves the machine. Without Lemonade,
+Ask falls back to the local parser. **Grok** (paid, needs a server) runs only when its button is pressed.
+Stamp, stack, lasers, belts, scan, and export all run in the browser.
 
 ## What it does
 
-- **Ask** — type or speak a part. Local parser or Grok builds a real solid.
+- **Ask** — type or speak a part. The local parser or a Lemonade model on your own machine builds a real solid (Grok on request).
 - **Every class of part** — gears (spur, helical, herringbone, bevel, worm, internal, planetary), GT2/HTD/MXL/V belts, pulleys, sprockets, shafts, T8, rails, wheels, servos, fans, 2020, fasteners, Gridfinity, electronics.
 - **Motors** — tiny whoop 0603 through 5″ 2207, NEMA hybrid bodies, RS cans, N20/GA37 gearmotors, MY1020 e-bike cans, **Vevor 48V 3000 watt** (MY1020D Ø107 × 135 · Ø12 · T8F-11T), 10″/12″ 3000W hubs. Real solids, not lookalikes.
 - **Stamp / stack / move** — layers on the bed like paint. Drag, arrows, scroll-wheel lift with magnet to nearby tops.
